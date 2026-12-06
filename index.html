@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paula Ramirez</title>
+<meta name="description" content="Paula Ramirez: software engineer, project lead and data analyst in Vancouver. Payments technology, regulatory reporting, AI automation and web dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F6F6FB; --surface:#FFFFFF; --soft:#ECEDF7; --ink:#1C1E3B; --muted:#5C5F7E; --line:#DCDDEB;
+  --dev:#3B55E6; --pm:#D9466F; --data:#0E9A83; --sky:#B5DDF7;
+  --dev-tint:#E7EBFF; --pm-tint:#FCE6EC; --data-tint:#DDF4EF;
+  --accent:var(--dev);
+  --shadow:0 1px 2px rgba(28,30,59,.06), 0 8px 24px rgba(28,30,59,.06);
+  --display:"Nunito", "Avenir Next Rounded", "Avenir Next", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --mono:"DM Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#12132A; --surface:#1B1D38; --soft:#23264A; --ink:#ECECF8; --muted:#A3A6C7; --line:#30335A;
+    --dev:#8C9DFF; --pm:#FF8DAB; --data:#4FD6BD; --sky:#35658C;
+    --dev-tint:#262C5C; --pm-tint:#3E2340; --data-tint:#173F42;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#12132A; --surface:#1B1D38; --soft:#23264A; --ink:#ECECF8; --muted:#A3A6C7; --line:#30335A;
+  --dev:#8C9DFF; --pm:#FF8DAB; --data:#4FD6BD; --sky:#35658C;
+  --dev-tint:#262C5C; --pm-tint:#3E2340; --data-tint:#173F42;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+body[data-view="pm"]{--accent:var(--pm)}
+body[data-view="data"]{--accent:var(--data)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px;padding-block:28px 72px;display:grid;gap:88px}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;text-decoration:none}
+.mono-badge{width:38px;height:38px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px;letter-spacing:.02em;transform:rotate(-4deg)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--muted)}
+.top nav a:hover{background:var(--soft);color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-text{display:grid;gap:22px;align-content:start}
+.hello{display:inline-flex;align-items:center;gap:8px;width:fit-content;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-weight:500;font-size:15px;box-shadow:var(--shadow)}
+.hello i{width:10px;height:10px;border-radius:50%;background:var(--data);box-shadow:0 0 0 4px var(--data-tint)}
+.hero h1{font-size:clamp(42px,7.2vw,76px);font-weight:900;letter-spacing:-.025em;line-height:1.04}
+.hl{background:linear-gradient(transparent 62%, var(--sky) 62%, var(--sky) 92%, transparent 92%);padding-inline:.06em}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:32em}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 var(--body);text-decoration:none;border-radius:14px;padding:14px 20px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+/* journey card (hero visual) */
+.journey{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 20px 16px;box-shadow:var(--shadow);display:grid;gap:6px}
+.journey .eyebrow{display:flex;justify-content:space-between;gap:8px}
+.journey svg{width:100%;height:auto;display:block}
+.journey .route{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.journey .route.done{stroke:var(--accent);stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.4s .3s ease-out forwards;transition:stroke .3s}
+.journey .cross{fill:none;stroke:var(--sky);stroke-width:3;stroke-dasharray:3 7;stroke-linecap:round}
+.journey .stop{fill:var(--surface);stroke:var(--accent);stroke-width:3;transition:stroke .3s}
+.journey .yr{font:500 12px var(--mono);fill:var(--muted)}
+.journey .what{font:600 14.5px var(--body);fill:var(--ink)}
+.journey .city{font:500 11px var(--mono);letter-spacing:.1em;fill:var(--muted)}
+.journey .pin{fill:var(--sky)}
+.journey .packet{fill:var(--accent);transition:fill .3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;gap:2px}
+.fact strong{font:800 34px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fact span{color:var(--muted);font-size:15px}
+
+/* section heads */
+section{display:grid;gap:28px}
+.head{display:grid;gap:8px;max-width:40em}
+.head h2{font-size:clamp(30px,4.4vw,42px);font-weight:800;letter-spacing:-.025em}
+.head p{color:var(--muted)}
+
+/* role picker */
+.picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:18px;border-radius:18px;background:var(--surface);border:1.5px solid var(--line);transition:transform .15s,border-color .2s,background .2s,box-shadow .2s}
+.pick:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.pick:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+.pick .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.pick .ic svg{width:22px;height:22px}
+.pick b{font:700 18px/1.2 var(--display)}
+.pick small{color:var(--muted);font-size:14.5px;line-height:1.4}
+.pick[data-t="dev"] .ic{background:var(--dev-tint);color:var(--dev)}
+.pick[data-t="pm"] .ic{background:var(--pm-tint);color:var(--pm)}
+.pick[data-t="data"] .ic{background:var(--data-tint);color:var(--data)}
+.pick[aria-pressed="true"]{border-color:var(--ink);box-shadow:var(--shadow)}
+.pick[data-t="dev"][aria-pressed="true"]{border-color:var(--dev);background:var(--dev-tint)}
+.pick[data-t="pm"][aria-pressed="true"]{border-color:var(--pm);background:var(--pm-tint)}
+.pick[data-t="data"][aria-pressed="true"]{border-color:var(--data);background:var(--data-tint)}
+.summary{background:var(--soft);border-radius:18px;padding:18px 22px;font-size:18px;max-width:none;display:flex;gap:14px;align-items:flex-start}
+.summary::before{content:"";flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--accent);transition:background .3s}
+
+/* tags */
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font:500 12px/1 var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:999px}
+.tag.dev{color:var(--dev);background:var(--dev-tint)} .tag.pm{color:var(--pm);background:var(--pm-tint)} .tag.data{color:var(--data);background:var(--data-tint)}
+
+/* case studies */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto;transition:opacity .3s,transform .2s,box-shadow .2s}
+.case:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.case .art{height:96px;border-radius:14px;display:grid;place-items:center;margin-bottom:4px}
+.case .art svg{width:64px;height:64px}
+.case .art.dev{background:var(--dev-tint);color:var(--dev)} .case .art.pm{background:var(--pm-tint);color:var(--pm)} .case .art.data{background:var(--data-tint);color:var(--data)}
+.case .where{font:500 12.5px var(--mono);color:var(--muted)}
+.case h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.case p{font-size:15.5px;color:var(--muted)}
+.case .out{color:var(--ink);font-size:15px;background:var(--soft);border-radius:12px;padding:10px 12px;font-weight:500}
+
+/* experience timeline */
+.timeline{display:grid;gap:14px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:170px 1fr;gap:6px 28px}
+.role .when{font:500 13px var(--mono);color:var(--muted);padding-top:6px;font-variant-numeric:tabular-nums}
+.role .when span{display:block;margin-top:6px;width:fit-content;background:var(--soft);color:var(--ink);border-radius:999px;padding:3px 9px;font-size:11.5px}
+.role h3{font-size:21px;font-weight:700}
+.role .org{color:var(--muted);font-size:15.5px;margin-top:2px}
+.role ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
+.role li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:baseline;font-size:16px;transition:opacity .3s}
+.dots{display:flex;gap:3px}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.dev{background:var(--dev)} .dot.pm{background:var(--pm)} .dot.data{background:var(--data)}
+.vol{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--data);background:var(--data-tint);border-radius:999px;padding:4px 8px;margin-left:8px;vertical-align:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+.dim{opacity:.3}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skillset{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:14px;align-content:start;transition:opacity .3s}
+.skillset h3{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px}
+.skillset h3 i{width:12px;height:12px;border-radius:4px;transform:rotate(45deg)}
+.skillset.dev h3 i{background:var(--dev)} .skillset.pm h3 i{background:var(--pm)} .skillset.data h3 i{background:var(--data)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:14.5px;font-weight:500;padding:6px 11px;border-radius:10px;background:var(--soft)}
+.domain{color:var(--muted)}
+.domain b{color:var(--ink);font-weight:600}
+
+/* background */
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bg-grid > div{display:grid;gap:12px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.bg-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.bg-grid li{font-weight:600;font-size:16px;line-height:1.35}
+.bg-grid li span{display:block;color:var(--muted);font-weight:400;font-size:14.5px;margin-top:2px}
+.lang{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px;background:var(--accent);transition:background .3s}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(26px,5vw,48px);display:grid;gap:18px;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--sky);opacity:.9}
+.contact > *{position:relative;z-index:1}
+.contact h2{font-size:clamp(32px,5.5vw,52px);font-weight:800;letter-spacing:-.03em;max-width:12em}
+.contact p{max-width:34em;opacity:.85;font-size:18px}
+.contact .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.contact code{font:500 16px var(--mono);user-select:all;background:color-mix(in srgb,var(--bg) 14%,transparent);padding:12px 14px;border-radius:12px}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contact .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.contact .btn:hover{box-shadow:none;border-color:var(--bg)}
+.contact :focus-visible{outline-color:var(--sky)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--muted);font-size:14px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .cases{grid-template-columns:repeat(2,1fr)}
+  .picker,.facts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .wrap{gap:64px}
+  .top nav{display:none}
+  .cases,.skills,.bg-grid{grid-template-columns:1fr}
+  .role{grid-template-columns:1fr;padding:20px}
+  .fact strong{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+  .journey .route.done{stroke-dashoffset:0}
+  .journey .packet{display:none}
+}
+</style>
+</head>
+<body data-view="all">
+<div class="wrap">
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="Paula Ramirez, back to top"><span class="mono-badge">PR</span>Paula Ramirez</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top" style="display:grid;gap:inherit">
+
+<section class="hero" aria-label="Introduction">
+  <div class="hero-text">
+    <span class="hello"><i></i>Open to new roles in Vancouver</span>
+    <h1>Hola, I'm Paula. I build tools that make <span class="hl">money and data</span> move smoothly.</h1>
+    <p class="lede">Software engineer and business analyst with <b>7+ years</b> in payments technology, regulatory reporting and AI automation. Seven years at <b>J.P. Morgan</b> in Bogotá, now building AI assistants and dashboards for operations teams in Vancouver.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work">See my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/in/paula-ramirez/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/pauramirez" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+
+  <figure class="journey" style="margin:0" aria-label="Career route from Bogotá to Vancouver">
+    <div class="eyebrow"><span>Route</span><span>2017 → today</span></div>
+    <svg viewBox="0 0 360 410" role="img" aria-labelledby="jt">
+      <title id="jt">Career route: J.P. Morgan in Bogotá from 2017, engineering degree 2018, Associate from 2022, MBA in Vancouver 2025, Farmer Community volunteer 2025, ThreadCo Business Analyst 2026.</title>
+      <path class="route" d="M30 36 C 70 60, 70 80, 30 100 C -4 118, -4 146, 30 164 M30 246 C 70 270, 70 290, 30 312 C -4 330, -4 356, 30 378"/>
+      <path class="route done" id="leg1" d="M30 36 C 70 60, 70 80, 30 100 C -4 118, -4 146, 30 164"/>
+      <path class="cross" d="M30 164 C 64 190, 64 220, 30 246"/>
+      <path class="route done" style="animation-delay:1.6s" d="M30 246 C 70 270, 70 290, 30 312 C -4 330, -4 356, 30 378"/>
+      <path id="whole" fill="none" stroke="none" d="M30 36 C 70 60, 70 80, 30 100 C -4 118, -4 146, 30 164 C 64 190, 64 220, 30 246 C 70 270, 70 290, 30 312 C -4 330, -4 356, 30 378"/>
+
+      <text class="city" x="210" y="20">BOGOTÁ, CO</text>
+      <text class="city" x="78" y="210">✈ BOGOTÁ → VANCOUVER</text>
+      <text class="city" x="190" y="236">VANCOUVER, CA</text>
+
+      <circle class="stop" cx="30" cy="36" r="8"/>
+      <text class="yr" x="56" y="32">2017</text><text class="what" x="56" y="50">Tech Analyst, J.P. Morgan</text>
+      <circle class="stop" cx="30" cy="100" r="8"/>
+      <text class="yr" x="56" y="96">2018</text><text class="what" x="56" y="114">B.Sc. Computer Engineering</text>
+      <circle class="stop" cx="30" cy="164" r="8"/>
+      <text class="yr" x="56" y="160">2022</text><text class="what" x="56" y="178">Tech Associate, payments &amp; FX</text>
+      <circle class="pin" cx="30" cy="246" r="9"/>
+      <text class="yr" x="56" y="262">2025</text><text class="what" x="56" y="280">MBA, University Canada West</text>
+      <circle class="stop" cx="30" cy="312" r="8"/>
+      <text class="yr" x="56" y="316">2025</text><text class="what" x="56" y="334">Farmer Community (volunteer)</text>
+      <circle class="stop" cx="30" cy="378" r="8"/>
+      <text class="yr" x="56" y="374">2026</text><text class="what" x="56" y="392">Business Analyst, ThreadCo</text>
+
+      <circle class="packet" r="5"><animateMotion dur="7s" repeatCount="indefinite" begin="2.6s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#whole"/></animateMotion></circle>
+    </svg>
+  </figure>
+</section>
+
+<div class="facts" aria-label="At a glance">
+  <div class="fact"><strong>7+</strong><span>years in tech and payments</span></div>
+  <div class="fact"><strong>4</strong><span>countries of teammates: UK, Mexico, US, Colombia</span></div>
+  <div class="fact"><strong>4</strong><span>languages spoken</span></div>
+  <div class="fact"><strong>MBA</strong><span>plus AWS and Power BI certified</span></div>
+</div>
+
+<section aria-labelledby="pick-h">
+  <div class="head">
+    <span class="eyebrow">Hiring for one of these?</span>
+    <h2 id="pick-h">Pick a role, and I'll show you the matching work.</h2>
+  </div>
+  <div class="picker" role="group" aria-label="Show work for">
+    <button class="pick" type="button" id="t-all" data-t="all" aria-pressed="true">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+      <b>Everything</b><small>The full picture</small>
+    </button>
+    <button class="pick" type="button" id="t-dev" data-t="dev" aria-pressed="false">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></span>
+      <b>Software development</b><small>Payment apps, APIs, AI assistants</small>
+    </button>
+    <button class="pick" type="button" id="t-pm" data-t="pm" aria-pressed="false">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg></span>
+      <b>Project management</b><small>Cross-country teams, end-to-end delivery</small>
+    </button>
+    <button class="pick" type="button" id="t-data" data-t="data" aria-pressed="false">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <b>Data analytics</b><small>SQL, reporting, data quality</small>
+    </button>
+  </div>
+  <p class="summary" id="summary" aria-live="polite"></p>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="head">
+    <span class="eyebrow">Selected work</span>
+    <h2 id="work-h">Six projects I'm proud of</h2>
+  </div>
+  <div class="cases">
+
+    <article class="case" data-tracks="pm dev data">
+      <div class="art pm"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="32" r="6"/><circle cx="52" cy="32" r="6"/><rect x="25" y="24" width="14" height="16" rx="3"/><path d="M18 32h7M39 32h7"/><path d="M12 20c6-10 34-10 40 0" stroke-dasharray="3 5"/></svg></div>
+      <span class="where">J.P. Morgan · 2022–2024</span>
+      <h3>End-to-end US → Colombia payments flow</h3>
+      <p>Led the improvement of the whole chain of applications that carried payments from the US to partners in Colombia, and built several of them. Coordinated developers in the UK, Mexico and the US with traders and operations.</p>
+      <p class="out">Operations got tools to check incoming payments, and a regulatory file that now only needed review and submission.</p>
+      <div class="tags"><span class="tag pm">Project mgmt</span><span class="tag dev">Dev</span><span class="tag data">Data</span></div>
+    </article>
+
+    <article class="case" data-tracks="dev pm">
+      <div class="art dev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l20 8v14c0 14-9 24-20 30C21 52 12 42 12 28V14z"/><path d="M23 32l7 7 12-14"/></svg></div>
+      <span class="where">J.P. Morgan · Colombia</span>
+      <h3>Regulatory complaints integration, built in days</h3>
+      <p>Colombia's financial regulator requires every customer complaint to be registered through its own system. I built the integration with the regulator's API, plus a service the customer-facing team used to create, update and share complaints.</p>
+      <p class="out">Finished in time for the certification deadline.</p>
+      <div class="tags"><span class="tag dev">Dev</span><span class="tag pm">Project mgmt</span></div>
+    </article>
+
+    <article class="case" data-tracks="pm dev">
+      <div class="art pm"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="24" r="12"/><circle cx="42" cy="40" r="12"/><path d="M22 18v12M19 21h5M39 36h6M39 44h6M42 34v12"/><path d="M48 14l4 6-7 1M16 50l-4-6 7-1"/></svg></div>
+      <span class="where">J.P. Morgan · 2022–2024</span>
+      <h3>A dedicated FX settlement process</h3>
+      <p>Designed and built a settlement process for a client segment with specific needs, moving funds from the US to Colombia. I treated US operations as my clients, gathered their requirements and developed it myself.</p>
+      <p class="out">Demoed to US operations for adoption, and supported it as issues came up.</p>
+      <div class="tags"><span class="tag pm">Project mgmt</span><span class="tag dev">Dev</span></div>
+    </article>
+
+    <article class="case" data-tracks="data dev">
+      <div class="art data"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 6h24l10 10v42H16z"/><path d="M40 6v10h10"/><path d="M24 48V38M32 48V30M40 48V34"/></svg></div>
+      <span class="where">J.P. Morgan · 2017–2024</span>
+      <h3>Recurring regulatory reports</h3>
+      <p>Developed and improved the standard reports every financial entity in Colombia must submit on schedule, using SQL, Java and IBM Cognos. Took part in migrating the reporting system from IBM DataStage to Cognos.</p>
+      <p class="out">More automated report generation, and better visibility for the operations team.</p>
+      <div class="tags"><span class="tag data">Data</span><span class="tag dev">Dev</span></div>
+    </article>
+
+    <article class="case" data-tracks="dev data pm">
+      <div class="art dev"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="18" width="40" height="30" rx="10"/><path d="M32 18V10"/><circle cx="32" cy="8" r="3"/><circle cx="25" cy="33" r="3"/><circle cx="39" cy="33" r="3"/><path d="M27 41h10"/></svg></div>
+      <span class="where">ThreadCo Print Shop · 2026</span>
+      <h3>AI assistants for order checks and sales</h3>
+      <p>Built AI assistants that know the rules for a correctly entered order. They flag missing information and discrepancies, pull the customer's details, draft email replies and look up supplier product data.</p>
+      <p class="out">Used by the CEO and sales team. Supplier information is in one place instead of on many websites.</p>
+      <div class="tags"><span class="tag dev">Dev</span><span class="tag data">Data</span><span class="tag pm">Project mgmt</span></div>
+    </article>
+
+    <article class="case" data-tracks="dev pm data">
+      <div class="art data"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="48" height="40" rx="6"/><path d="M8 20h48"/><rect x="15" y="27" width="14" height="16" rx="2"/><path d="M35 28h14M35 35h14M35 42h9"/></svg></div>
+      <span class="where">ThreadCo Print Shop · 2026</span>
+      <h3>Shared purchasing dashboard</h3>
+      <p>Replaced a one-person ordering process on supplier websites with a shared dashboard (Node.js, Vite) used by the CEO, sales, the warehouse and the AI assistants. Receiving sees which products belong to which orders.</p>
+      <p class="out">Less time spent purchasing, and faster receiving without having to ask sales.</p>
+      <div class="tags"><span class="tag dev">Dev</span><span class="tag pm">Project mgmt</span><span class="tag data">Data</span></div>
+    </article>
+
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="exp-h">
+  <div class="head">
+    <span class="eyebrow">Experience</span>
+    <h2 id="exp-h">Where I've worked</h2>
+    <div class="legend"><span><i class="dot dev"></i>Software development</span><span><i class="dot pm"></i>Project management</span><span><i class="dot data"></i>Data analytics</span></div>
+  </div>
+  <div class="timeline">
+
+    <div class="role">
+      <div class="when">Feb 2026 – now<span>Vancouver</span></div>
+      <div>
+        <h3>Business Analyst</h3>
+        <div class="org">ThreadCo Print Shop</div>
+        <ul>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Built AI assistants for the CEO and sales team that check every order against business rules, flag missing information or discrepancies, and pull the customer's details.</span></li>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Set up an AI email assistant that drafts customer replies from order data and previous communications.</span></li>
+          <li data-tracks="dev pm data"><span class="dots"><i class="dot dev"></i><i class="dot pm"></i><i class="dot data"></i></span><span>Built a shared purchasing dashboard (Node.js, JavaScript, Vite) that replaced a one-person ordering process and reduced purchasing time.</span></li>
+          <li data-tracks="dev pm data"><span class="dots"><i class="dot dev"></i><i class="dot pm"></i><i class="dot data"></i></span><span>Gave the receiving warehouse a view of which products belong to which orders, making receiving faster.</span></li>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Ran QA analysis and testing for ERP development, protecting data integrity through continuous migrations.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">Oct 2025 – now<span>Vancouver</span></div>
+      <div>
+        <h3>Software Engineer <span class="vol">Volunteer</span></h3>
+        <div class="org">Farmer Community</div>
+        <ul>
+          <li data-tracks="dev pm"><span class="dots"><i class="dot dev"></i><i class="dot pm"></i></span><span>MBA practicum (Oct–Dec 2025), then volunteer contributor, on a mobile-first platform for Caribbean farmers: education library, community feed and AI assistant chat (Laravel, AWS).</span></li>
+          <li data-tracks="dev pm"><span class="dots"><i class="dot dev"></i><i class="dot pm"></i></span><span>Redesigned operational workflows to improve scalability and reduce manual tasks.</span></li>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Analyzed data structures and API integrations to resolve system issues and propose solutions.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">Jan 2022 – Jun 2024<span>Bogotá</span></div>
+      <div>
+        <h3>CIB Tech Associate</h3>
+        <div class="org">J.P. Morgan Chase &amp; Co.</div>
+        <ul>
+          <li data-tracks="pm data dev"><span class="dots"><i class="dot pm"></i><i class="dot data"></i><i class="dot dev"></i></span><span>Led initiatives to optimize payments processing through system improvements and SQL analysis.</span></li>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Diagnosed and fixed complex issues in settlement and reconciliation processes.</span></li>
+          <li data-tracks="dev pm"><span class="dots"><i class="dot dev"></i><i class="dot pm"></i></span><span>Implemented automated complaints management workflows, reducing operational risk.</span></li>
+          <li data-tracks="data dev"><span class="dots"><i class="dot data"></i><i class="dot dev"></i></span><span>Contributed to migrating regulatory reporting from IBM DataStage to IBM Cognos.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="role">
+      <div class="when">Aug 2017 – Dec 2021<span>Bogotá</span></div>
+      <div>
+        <h3>CIB Tech Analyst</h3>
+        <div class="org">J.P. Morgan Chase &amp; Co.</div>
+        <ul>
+          <li data-tracks="data dev"><span class="dots"><i class="dot data"></i><i class="dot dev"></i></span><span>Developed and maintained recurring regulatory reports with SQL and Java on IBM DataStage, later Cognos.</span></li>
+          <li data-tracks="data dev"><span class="dots"><i class="dot data"></i><i class="dot dev"></i></span><span>Developed automated reports that reduced manual processing time.</span></li>
+          <li data-tracks="dev data"><span class="dots"><i class="dot dev"></i><i class="dot data"></i></span><span>Supported cross-border FX payment systems, improving pricing accuracy and controls.</span></li>
+          <li data-tracks="data pm"><span class="dots"><i class="dot data"></i><i class="dot pm"></i></span><span>Collaborated on scalable reporting and compliance solutions.</span></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" aria-labelledby="skills-h">
+  <div class="head">
+    <span class="eyebrow">Toolbox</span>
+    <h2 id="skills-h">What I work with</h2>
+  </div>
+  <div class="skills">
+    <div class="skillset dev" data-tracks="dev">
+      <h3><i></i>Software development</h3>
+      <div class="chips"><span>Java</span><span>Python</span><span>.NET</span><span>SQL · MySQL · PL/SQL</span><span>REST APIs</span><span>Node.js</span><span>JavaScript</span><span>Vite</span><span>AI agents</span><span>Web dashboards</span><span>QA testing</span><span>AWS</span></div>
+    </div>
+    <div class="skillset pm" data-tracks="pm">
+      <h3><i></i>Project management</h3>
+      <div class="chips"><span>Cross-functional leadership</span><span>Stakeholders across countries</span><span>Requirements gathering</span><span>Agile</span><span>Risk &amp; compliance</span><span>ERP systems</span><span>Process improvement</span></div>
+    </div>
+    <div class="skillset data" data-tracks="data">
+      <h3><i></i>Data analytics</h3>
+      <div class="chips"><span>SQL &amp; data modeling</span><span>ETL · Pentaho</span><span>IBM DataStage</span><span>IBM Cognos</span><span>Power BI</span><span>Tableau</span><span>Data migration</span><span>Data quality</span><span>Regulatory reporting</span></div>
+    </div>
+  </div>
+  <p class="domain"><b>Domain knowledge:</b> payments operations, fund flow design, FX settlement, financial reconciliation.</p>
+</section>
+
+<section id="background" aria-labelledby="bg-h">
+  <div class="head">
+    <span class="eyebrow">Background</span>
+    <h2 id="bg-h">Education, certifications, languages</h2>
+  </div>
+  <div class="bg-grid">
+    <div>
+      <span class="eyebrow">Education</span>
+      <ul>
+        <li>Master of Business Administration<span>University Canada West · 2025</span></li>
+        <li>B.Sc. Systems and Computer Engineering<span>Universidad de los Andes · 2018</span></li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">Certifications</span>
+      <ul>
+        <li>AWS Certified Cloud Practitioner<span>Amazon Web Services</span></li>
+        <li>Microsoft Power BI<span>Microsoft</span></li>
+      </ul>
+    </div>
+    <div>
+      <span class="eyebrow">Languages</span>
+      <ul>
+        <li class="lang">Spanish<span>Native</span><b class="meter"><i style="width:100%"></i></b></li>
+        <li class="lang">English<span>C1</span><b class="meter"><i style="width:83%"></i></b></li>
+        <li class="lang">French<span>B1</span><b class="meter"><i style="width:50%"></i></b></li>
+        <li class="lang">Italian<span>A2</span><b class="meter"><i style="width:33%"></i></b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h">Let's build something useful together.</h2>
+  <p>I'm looking for roles in software development, project management and data analytics in Vancouver, hybrid or remote. I hold an open work permit and don't need sponsorship.</p>
+  <div class="row">
+    <code id="email">pjrg1@hotmail.com</code>
+    <button class="btn" type="button" id="copy">Copy email</button>
+    <a class="btn ghost" href="https://www.linkedin.com/in/paula-ramirez/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/pauramirez" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer><span>© 2026 Paula Ramirez</span><span>Made in Vancouver, BC</span></footer>
+</div>
+
+<script>
+(function(){
+  var summaries = {
+    all: "I work where software, operations and data meet. I built payment flows and regulatory reporting at J.P. Morgan, and now build AI assistants and dashboards for a growing business in Vancouver.",
+    dev: "Java, Python, SQL and REST APIs in financial services, and now Node.js dashboards and AI assistants. I've built payment-flow applications, a regulator API integration and full-stack tools whole teams use every day.",
+    pm: "I've led cross-functional work with teams in the UK, Mexico, the US and Colombia, from end-to-end payment flows to an FX settlement process I designed with operations as my client. I hold an MBA and like turning one-person bottlenecks into shared processes.",
+    data: "Seven years of SQL, ETL and regulatory reporting on IBM DataStage and Cognos, plus Power BI and Tableau. Today I build data-quality checks that catch order problems early, and dashboards that give teams one view of purchasing."
+  };
+  var body = document.body, btns = document.querySelectorAll('.pick');
+  var items = document.querySelectorAll('[data-tracks]'), sum = document.getElementById('summary');
+  function set(t){
+    if(!summaries[t]) t = 'all';
+    body.dataset.view = t;
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.t === t)); });
+    items.forEach(function(el){
+      el.classList.toggle('dim', t !== 'all' && el.dataset.tracks.split(' ').indexOf(t) < 0);
+    });
+    sum.textContent = summaries[t];
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){
+    set(b.dataset.t);
+    try{ history.replaceState(null, '', b.dataset.t === 'all' ? location.pathname : '#' + b.dataset.t); }catch(e){}
+  }); });
+  set((location.hash || '').slice(1));
+
+  var copy = document.getElementById('copy'), email = document.getElementById('email');
+  copy.addEventListener('click', function(){
+    function selectIt(){ var r = document.createRange(); r.selectNodeContents(email); var s = getSelection(); s.removeAllRanges(); s.addRange(r); copy.textContent = 'Press ⌘C to copy'; }
+    try{
+      navigator.clipboard.writeText(email.textContent).then(function(){ copy.textContent = 'Copied!'; setTimeout(function(){ copy.textContent = 'Copy email'; }, 2000); }, selectIt);
+    }catch(e){ selectIt(); }
+  });
+})();
+</script>
+</body>
+</html>
